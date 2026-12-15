@@ -16,13 +16,9 @@ export const pool =
   globalForDb.__arenaNextJsPostgresqlPool ??
   new Pool({
     connectionString: databaseUrl,
-     ssl: {
-    rejectUnauthorized: false,
-  }, 
+    ssl: {
+      rejectUnauthorized: false,
+    },
+    max: 1,
+    idleTimeoutMillis: 10000,
   });
-
-if (process.env.NODE_ENV !== "production") {
-  globalForDb.__arenaNextJsPostgresqlPool = pool;
-}
-
-export const db = drizzle(pool, { schema });
