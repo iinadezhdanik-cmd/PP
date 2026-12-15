@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-manrope), "Manrope", system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-playfair), "Playfair Display", Georgia, serif;
+
+  --color-linen: #FAF8F4;
+  --color-ceramic: #FFFFFF;
+  --color-oat: #F3EFE8;
+  --color-hairline: #EAE5DC;
+  --color-ink: #23201C;
+  --color-stone: #6B655B;
+  --color-taupe: #9A9285;
+
+  --color-sage: #3E6B48;
+  --color-sage-soft: #EAF2EC;
+  --color-terracotta: #C46347;
+  --color-terracotta-soft: #FAEEEA;
+  --color-honey: #C9922E;
+  --color-honey-soft: #FBF4E4;
+  --color-olive: #6D7A32;
+  --color-olive-soft: #F1F3E6;
+  --color-slate-mist: #4A7B9D;
+  --color-slate-mist-soft: #EAF2F7;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #FAF8F4;
+}
+
+body {
+  background-color: #FAF8F4;
+  color: #23201C;
+}
+
+.font-display {
+  font-family: var(--font-playfair), "Playfair Display", Georgia, serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.ceramic-card {
+  background-color: #FFFFFF;
+  border: 1px solid #EAE5DC;
+  box-shadow: 0 2px 18px -6px rgba(35, 32, 28, 0.055), 0 1px 2px rgba(35, 32, 28, 0.02);
+}
+
+.ceramic-card-soft {
+  background-color: #F6F3EC;
+  border: 1px solid #EAE5DC;
+}
+
+@keyframes plateFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: plateFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Custom calm scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #DCD5C9;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C4BBA9;
+}

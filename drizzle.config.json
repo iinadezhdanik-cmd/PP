@@ -1,0 +1,7 @@
+{
+  "dialect": "postgresql",
+  "schema": "./src/db/schema.ts",
+  "dbCredentials": {
+    "url": "postgresql://postgres.qyydcxfzmlmcgayfmyma:9Zk-Km7-bqt-XFK@aws-1-eu-west-1.pooler.supabase.com:5432/postgres"
+  }
+}
