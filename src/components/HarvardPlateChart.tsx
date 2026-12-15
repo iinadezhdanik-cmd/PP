@@ -65,12 +65,12 @@ const SECTOR_GEOMETRY: Array<{
   ratioText: string;
   measureWord: string;
 }> = [
-  {
+    {
     category: "vegetables_fruits",
     startAngle: 181.5,
     endAngle: 358.5,
-    labelX: 98,
-    labelY: 160,
+    labelX: 68,   // было 98 — сдвигает надпись левее, к краю
+    labelY: 160,  // было 160 — чуть ниже центра
     ratioText: "½",
     measureWord: "овощи и зелень",
   },
@@ -78,7 +78,7 @@ const SECTOR_GEOMETRY: Array<{
     category: "proteins",
     startAngle: 1.5,
     endAngle: 88.5,
-    labelX: 211,
+    labelX: 215,
     labelY: 112,
     ratioText: "¼",
     measureWord: "белки",
@@ -87,7 +87,7 @@ const SECTOR_GEOMETRY: Array<{
     category: "complex_carbs",
     startAngle: 91.5,
     endAngle: 178.5,
-    labelX: 211,
+    labelX: 215,
     labelY: 208,
     ratioText: "¼",
     measureWord: "углеводы",
@@ -249,18 +249,17 @@ export function HarvardPlateChart({
                 {/* Refined target ratio label */}
                 <text
                   x={geo.labelX}
-                  y={geo.labelY - 5}
+                  y={geo.labelY - 7}
                   textAnchor="middle"
-                  className="pointer-events-none font-display text-[22px] font-medium transition-colors duration-300"
-                  fill={useLightText ? "#FAF8F4" : meta.textColor}
+                  className="pointer-events-none font-display text-[25px] font-medium transition-colors duration-300"
                 >
                   {geo.ratioText}
                 </text>
                 <text
                   x={geo.labelX}
-                  y={geo.labelY + 13}
+                  y={geo.labelY + 14}
                   textAnchor="middle"
-                  className="pointer-events-none text-[10.5px] font-semibold tracking-[0.02em] transition-colors duration-300"
+                  className="pointer-events-none text-[12px] font-semibold tracking-[0.01em] transition-colors duration-300"
                   fill={useLightText ? "#FAF8F4" : meta.textColor}
                   fillOpacity={useLightText ? 0.94 : 0.88}
                 >
@@ -268,9 +267,9 @@ export function HarvardPlateChart({
                 </text>
                 <text
                   x={geo.labelX}
-                  y={geo.labelY + 28}
+                  y={geo.labelY + 31}
                   textAnchor="middle"
-                  className="pointer-events-none tabular-nums text-[10px] font-medium transition-colors duration-300"
+                  className="pointer-events-none tabular-nums text-[11.5px] font-medium transition-colors duration-300"
                   fill={useLightText ? "#FAF8F4" : meta.textColor}
                   fillOpacity={useLightText ? 0.84 : 0.72}
                 >
